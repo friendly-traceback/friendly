@@ -1,4 +1,4 @@
-rich >= 11
+rich ==12.6.0
 colorama
 pygments
 friendly-traceback >= 0.7.43

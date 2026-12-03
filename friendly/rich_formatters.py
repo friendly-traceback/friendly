@@ -23,7 +23,6 @@ This module currently contains the following formatters
 from .my_gettext import current_lang
 from friendly_traceback.base_formatters import no_result, repl, select_items
 from friendly_traceback.config import session
-from friendly_traceback.typing_info import InclusionChoice, Info
 from friendly.theme import friendly_pygments
 
 from pygments import highlight  # noqa
@@ -50,9 +49,7 @@ COUNT = 0  # not a constant
 _ = current_lang.translate
 
 
-def jupyter_interactive(
-    info: Info, include: InclusionChoice = "friendly_tb"
-) -> None:  # noqa
+def jupyter_interactive(info, include="friendly_tb") -> None:  # noqa
     """This implements a formatter that inserts buttons in a jupyter notebook
     allowing to selectively show what/why/where, instead of
     showing the friendly_tb by default."""
@@ -77,7 +74,7 @@ def jupyter_interactive(
         add_interactive_item(info, "detailed_tb", count=COUNT)
 
 
-def add_message(info: Info, count: int = -1) -> None:
+def add_message(info, count: int = -1) -> None:
     """Shows the error message. By default, this is the only item shown
     other than a button to reveal"""
     old_jupyter_html_format = rich_jupyter.JUPYTER_HTML_FORMAT
@@ -91,7 +88,7 @@ def add_message(info: Info, count: int = -1) -> None:
     rich_jupyter.JUPYTER_HTML_FORMAT = old_jupyter_html_format
 
 
-def add_friendly_tb(info: Info, count: int = -1) -> None:
+def add_friendly_tb(info, count: int = -1) -> None:
     """Adds the friendly_tb, hidden by default"""
     old_jupyter_html_format = rich_jupyter.JUPYTER_HTML_FORMAT
     name = "friendly_tb"
@@ -107,7 +104,7 @@ def add_friendly_tb(info: Info, count: int = -1) -> None:
     rich_jupyter.JUPYTER_HTML_FORMAT = old_jupyter_html_format
 
 
-def add_interactive_item(info: Info, name: InclusionChoice, count: int = -1) -> None:
+def add_interactive_item(info, name, count: int = -1) -> None:
     """Adds interactive items (what/why/where) with buttons to toggle
     their visibility."""
     old_jupyter_html_format = rich_jupyter.JUPYTER_HTML_FORMAT
@@ -270,9 +267,7 @@ def html_escape(text: str) -> str:  # pragma: no cover
 # For some reason, moving this to friendly.ipython
 # and trying to import it from there uninstalls everything: it is as though
 # it starts a new iPython subprocess.
-def jupyter(
-    info: Info, include: InclusionChoice = "friendly_tb"
-) -> str:  # pragma: no cover
+def jupyter(info, include="friendly_tb") -> str:  # pragma: no cover
     """Jupyter formatter using pygments and html format.
 
     This can be used as a jupyter theme agnostic formatter as it
@@ -329,9 +324,7 @@ if not ipython_available:
     jupyter = repl  # noqa
 
 
-def markdown(
-    info: Info, include: InclusionChoice = "friendly_tb"
-) -> str:  # pragma: no cover
+def markdown(info, include="friendly_tb") -> str:  # pragma: no cover
     """Traceback formatted with Markdown syntax.
 
     Some minor changes of the traceback info content are done,
@@ -341,9 +334,7 @@ def markdown(
     return _markdown(info, include)
 
 
-def markdown_docs(
-    info: Info, include: InclusionChoice = "explain"
-) -> str:  # pragma: no cover
+def markdown_docs(info, include="explain") -> str:  # pragma: no cover
     """Traceback formatted with Markdown syntax, where each
     header is shifted down by 2 (h1 -> h3, etc.) so that they
     can be inserted in a document, without creating artificial
@@ -356,9 +347,7 @@ def markdown_docs(
     return _markdown(info, include, documentation=True)
 
 
-def rich_markdown(
-    info: Info, include: InclusionChoice = "friendly_tb"
-) -> str:  # pragma: no cover
+def rich_markdown(info, include="friendly_tb") -> str:  # pragma: no cover
     """Traceback formatted with Markdown syntax suitable for
     printing in color in the console using Rich.
 
@@ -372,7 +361,7 @@ def rich_markdown(
     return _markdown(info, include, rich=True)
 
 
-def detailed_tb(info: Info) -> str:  # Special case
+def detailed_tb(info) -> str:  # Special case
     # TODO: document this
     if "detailed_tb" not in info:
         return ""
@@ -393,8 +382,8 @@ def detailed_tb(info: Info) -> str:  # Special case
 
 
 def _markdown(
-    info: Info,
-    include: InclusionChoice,
+    info,
+    include,
     rich: bool = False,
     documentation: bool = False,
 ) -> str:  # pragma: no cover
